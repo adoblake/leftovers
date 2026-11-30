@@ -37,5 +37,5 @@ export default async function Page() {
       }
     } catch { /* Fail closed. */ }
   }
-  return <main id="main" tabIndex={-1} className="page-main login-page"><div className="eyebrow">AUTHORIZED STAFF ONLY</div><h1>Pilot workspace</h1><p>Sign in with your administrator-provisioned account. Access is restricted by role. Sessions expire after one hour.</p><Login /><p>No account? Explore the <Link href="/demo">public dashboard with fictional demo data →</Link></p><p className="privacy-note">Local demo submissions stay private on this machine. Configure Supabase to use authenticated records.</p></main>;
+  return <main id="main" tabIndex={-1} className="page-main login-page"><div className="eyebrow">AUTHORIZED STAFF ONLY</div><h1>Pilot workspace</h1><p>Sign in with your administrator-provisioned account. Access is restricted by role. Sessions expire after one hour.</p><Login /><p>No account? Explore the <Link href="/demo">public dashboard with fictional demo data →</Link></p><p className="privacy-note">Records are private and visible only to signed-in staff with an assigned role.</p></main>;
 }
