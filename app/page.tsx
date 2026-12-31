@@ -35,7 +35,7 @@ export default function Home() {
           <p className="hero-status"><span className="status-dot" /> In planning. No shifts, pickups, market or housing are running yet.</p>
         </div>
         <div className="hero-photo">
-          <Image src="/photos/kitchen-crew.webp" width={1000} height={1500} unoptimized priority alt="A cook in a striped apron lays out fresh gnocchi on a tray in a working kitchen." />
+          <Image src="/photos/kitchen-crew.webp" width={1000} height={1500} preload sizes="(max-width: 700px) 380px, 460px" alt="A cook in a striped apron lays out fresh gnocchi on a tray in a working kitchen." />
           <span className="sticker s1" aria-hidden="true">Work</span><span className="sticker s2" aria-hidden="true">Get paid</span><span className="sticker s4" aria-hidden="true">Move up</span>
         </div>
       </div>
@@ -55,8 +55,8 @@ export default function Home() {
           <p>Handing out the leftovers helps for a night. LEFTOVERS puts both to work: the food stocks a market, and the people running it get paid.</p>
         </div>
         <figure className="photo-pair">
-          <Image className="photo-main" src="/photos/leftover-plates.webp" width={1400} height={931} unoptimized alt="Half-eaten sandwiches and fries left on plates after a restaurant meal." />
-          <Image className="photo-inset" src="/photos/surplus-pastries.webp" width={1400} height={933} unoptimized alt="A paper bag of unsold pastries left on a bench, marked free pastries." />
+          <Image className="photo-main" src="/photos/leftover-plates.webp" width={1400} height={931} sizes="(max-width: 900px) 88vw, 44vw" alt="Half-eaten sandwiches and fries left on plates after a restaurant meal." />
+          <Image className="photo-inset" src="/photos/surplus-pastries.webp" width={1400} height={933} sizes="(max-width: 900px) 48vw, 24vw" alt="A paper bag of unsold pastries left on a bench, marked free pastries." />
         </figure>
       </div>
     </section>
@@ -82,7 +82,7 @@ export default function Home() {
 
     <section className="band band-green manifesto" aria-labelledby="manifesto-heading">
       <div className="band-inner manifesto-inner">
-        <div className="manifesto-head"><h2 id="manifesto-heading" className="display">Not a charity. <span className="gold-text">A business that bets on you.</span></h2><Image className="manifesto-photo" src="/photos/neighbors.webp" width={1333} height={700} unoptimized alt="A man leans in to talk with an older woman at an outdoor market. Both are smiling." /></div>
+        <div className="manifesto-head"><h2 id="manifesto-heading" className="display">Not a charity. <span className="gold-text">A business that bets on you.</span></h2><Image className="manifesto-photo" src="/photos/neighbors.webp" width={1333} height={700} sizes="(max-width: 900px) 100vw, 50vw" alt="A man leans in to talk with an older woman at an outdoor market. Both are smiling." /></div>
         <div className="manifesto-copy">
           <p>Handouts keep people where they are. A paycheck, a bill paid on time and a key you paid for build something nobody can give you: proof that you can stand on your own.</p>
           <p>So LEFTOVERS runs like a business. Members are crew, customers and tenants, with the same deal as anyone else. We hold up our end with fair pay, fair prices and fair rent.</p>

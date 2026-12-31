@@ -5,6 +5,7 @@ import { mkdir, appendFile } from 'node:fs/promises';
 import { randomUUID, createHash } from 'node:crypto';
 import { verifyInterestChallenge } from '@/lib/turnstile';
 import { getDataMode, isAllowedOrigin } from '@/lib/runtime-config';
+import { clientIp } from '@/lib/client-ip';
 
 export const runtime = 'nodejs';
 const limits = new Map<string, { count: number; reset: number }>();
@@ -14,7 +15,7 @@ export async function POST(req: NextRequest) {
   if (!isAllowedOrigin(req.headers.get('origin'))) return NextResponse.json({ message: 'Origin not allowed.' }, { status: 403 });
   if (Number(req.headers.get('content-length') || 0) > 16000) return NextResponse.json({ message: 'Submission too large.' }, { status: 413 });
 
-  const key = createHash('sha256').update(req.headers.get('x-forwarded-for')?.split(',')[0] || 'local').digest('hex');
+  const key = createHash('sha256').update(clientIp(req.headers)).digest('hex');
   const now = Date.now();
   if (limits.size > 10000) for (const [entry, value] of limits) if (value.reset < now) limits.delete(entry);
   const limit = limits.get(key);
